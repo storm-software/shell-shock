@@ -31,6 +31,7 @@ import {
   TSDocDefaultValue,
   TypescriptFile
 } from "@power-plant/alloy-js/typescript";
+import { getPrefix } from "@powerlines/plugin-alloy/helpers/prefix";
 import { usePowerlines } from "@shell-shock/core/contexts/power-plant";
 import { getAppTitle } from "@shell-shock/core/plugin-utils";
 import { joinPaths } from "@stryke/path";
@@ -41,6 +42,7 @@ export function PowerShellConfigCompletionsCommand() {
 
   return (
     <TypescriptFile
+      prefix={getPrefix(context)}
       path={joinPaths(
         context.entryPath,
         "completions",

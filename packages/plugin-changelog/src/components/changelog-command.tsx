@@ -20,6 +20,7 @@ import { code, Show } from "@alloy-js/core";
 import { FunctionDeclaration } from "@alloy-js/typescript";
 import { TypescriptFile } from "@power-plant/alloy-js/typescript";
 import { TSDoc } from "@power-plant/alloy-js/typescript/components/tsdoc";
+import { getPrefix } from "@powerlines/plugin-alloy/helpers/prefix";
 import { usePowerlines } from "@shell-shock/core/contexts/power-plant";
 import { getAppTitle } from "@shell-shock/core/plugin-utils";
 import { joinPaths } from "@stryke/path/join";
@@ -38,6 +39,7 @@ export function ChangelogCommand({ changelog }: ChangelogCommandProps) {
 
   return (
     <TypescriptFile
+      prefix={getPrefix(context)}
       path={joinPaths(context.entryPath, "changelog", "command.ts")}
       builtinImports={{
         console: ["textColors", "bold", "writeLine", "error", "warn"]

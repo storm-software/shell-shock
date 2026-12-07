@@ -28,7 +28,10 @@ export interface SkillsPluginOptions {
   /**
    * The path to the skills directory relative to the project root. This is where the plugin will read the skills data files.
    *
-   * @defaultValue "\{root\}/skills"
+   * @remarks
+   * Relative paths are resolved against the project root first, then the workspace root. Path tokens such as `{workspaceRoot}` are supported.
+   *
+   * @defaultValue "skills"
    */
   path?: string;
 

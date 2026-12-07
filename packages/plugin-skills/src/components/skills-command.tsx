@@ -16,7 +16,7 @@
 
  ------------------------------------------------------------------- */
 
-import { code, For } from "@alloy-js/core";
+import { code } from "@alloy-js/core";
 import { FunctionDeclaration } from "@alloy-js/typescript";
 import { Spacing } from "@power-plant/alloy-js/core/components/spacing";
 import { TypescriptFile } from "@power-plant/alloy-js/typescript";
@@ -24,6 +24,7 @@ import {
   TSDoc,
   TSDocParam
 } from "@power-plant/alloy-js/typescript/components/tsdoc";
+import { getPrefix } from "@powerlines/plugin-alloy/helpers/prefix";
 import { usePowerlines } from "@shell-shock/core/contexts/power-plant";
 import { getAppTitle } from "@shell-shock/core/plugin-utils";
 import { joinPaths } from "@stryke/path/join";
@@ -31,7 +32,10 @@ import { AGENT_SKILL_DIRS, AGENT_SKILL_NAMES } from "../helpers/constants";
 import type { SkillsPluginContext } from "../types/plugin";
 
 export interface SkillsCommandProps {
-  skills: Record<string, string>;
+  /**
+   * A map of skill names to the skill's files, keyed by their path relative to the skill directory.
+   */
+  skills: Record<string, Record<string, string>>;
 }
 
 /**
@@ -42,17 +46,24 @@ export function SkillsCommand({ skills }: SkillsCommandProps) {
 
   return (
     <TypescriptFile
+      prefix={getPrefix(context)}
       path={joinPaths(context.entryPath, "skills", "command.ts")}
       imports={{
         "node:fs/promises": ["mkdir", "writeFile"],
         "node:path": ["dirname", "join", "resolve"]
       }}
       builtinImports={{
-        console: ["bold", "writeLine", "body", "warn"],
+        console: ["bold", "writeLine", "textColors", "warn"],
         prompts: ["multiselect", "isCancel"]
       }}>
-      {code`const AGENT_SKILL_DIR: Record<string, string> = ${JSON.stringify(
+      {code`const AGENT_SKILL_DIRS: Record<string, string> = ${JSON.stringify(
         AGENT_SKILL_DIRS,
+        null,
+        2
+      )};
+
+      const SKILLS: Record<string, Record<string, string>> = ${JSON.stringify(
+        skills,
         null,
         2
       )};`}
@@ -74,19 +85,19 @@ export function SkillsCommand({ skills }: SkillsCommandProps) {
         parameters={[
           {
             name: "agents",
-            type: `(${Object.values(AGENT_SKILL_NAMES)
+            type: `(${["*", ...Object.keys(AGENT_SKILL_NAMES)]
               .map(name => JSON.stringify(name))
               .join(" | ")})[]`,
             default: "[]"
           }
         ]}>
-        {code`writeLine(bold(body("Adding ${
+        {code`writeLine(bold(textColors.body.primary("Adding ${
           Object.keys(skills).length
         } ${getAppTitle(context)} skills to the repository...")));
 
-        const validAgents = [ ${Object.values(AGENT_SKILL_NAMES)
-          .map(name => JSON.stringify(name))
-          .join(", ")} ];
+        const validAgents: string[] = ${JSON.stringify(
+          Object.keys(AGENT_SKILL_NAMES)
+        )};
         let targetAgents: string[];
 
         if (agents.includes("*")) {
@@ -104,21 +115,16 @@ export function SkillsCommand({ skills }: SkillsCommandProps) {
           const selectedAgents = await multiselect({
             message: "Select agents to install skills for",
             required: true,
-            options: [
-              ${Object.entries(AGENT_SKILL_NAMES).map(
-                ([agentKey, agentName]) =>
-                  code`{
-                    value: ${JSON.stringify(agentKey)},
-                    label: ${JSON.stringify(agentName)},
-                    description: ${JSON.stringify(
-                      AGENT_SKILL_DIRS[agentKey] || ".agents/skills"
-                    )}
-                  }`
-              )}
-            ]
+            options: ${JSON.stringify(
+              Object.entries(AGENT_SKILL_NAMES).map(([value, label]) => ({
+                value,
+                label,
+                description: AGENT_SKILL_DIRS[value] || ".agents/skills"
+              }))
+            )}
           });
           if (isCancel(selectedAgents)) {
-            writeLine(body("Skills installation was cancelled."));
+            writeLine(textColors.body.primary("Skills installation was cancelled."));
             return;
           }
 
@@ -146,42 +152,30 @@ export function SkillsCommand({ skills }: SkillsCommandProps) {
           );
         };`}
         <Spacing />
-        <For each={Object.entries(skills)} doubleHardline>
-          {([skillName, skillContent]) =>
-            code`for (const targetBase of Array.from(new Set(targetAgents.map(agent => join(process.cwd(), AGENT_SKILL_DIRS[agent] || ".agents/skills"))))) {
-              const skillDir = join(targetBase, "${skillName
-                .toLowerCase()
-                .replace(/\s+/g, "-")
-                .replace(/[/\\:\0]/g, "")
-                .replace(/^-+|-+$/g, "")}");
-              const skillPath = join(skillDir, "SKILL.md");
+        {code`for (const targetBase of new Set(targetAgents.map(agent => join(process.cwd(), AGENT_SKILL_DIRS[agent] || ".agents/skills")))) {
+          for (const [skillName, files] of Object.entries(SKILLS)) {
+            const skillDir = join(targetBase, skillName);
+            if (resolve(skillDir) === resolve(targetBase) || !isPathSafe(targetBase, skillDir)) {
+              warn(\`Skipped adding the "\${skillName}" skill because its name resolves outside of \${targetBase}.\`);
+              continue;
+            }
 
-              if (
-                "${skillName
-                  .toLowerCase()
-                  .replace(/\s+/g, "-")
-                  .replace(/[/\\:\0]/g, "")
-                  .replace(/^-+|-+$/g, "")}".length > 0 &&
-                isPathSafe(targetBase, skillDir) &&
-                isPathSafe(skillDir, skillPath)
-              ) {
-
-
-              await mkdir(dirname(skillPath), { recursive: true });
-              await writeFile(skillPath, ${JSON.stringify(skillContent)}, "utf8");
-
-              writeLine(body(\`Added ${skillName} skills to \${skillPath}\`));
-              } else {
-                warn(\`Skipped adding the "${
-                  skillName
-                }" skill due to an invalid skill name. Invalid skill names could lead to an unsafe file path. Skill names must not be empty and cannot contain characters that are not allowed in file paths, such as / \\ : \\0. The skill name will be sanitized by replacing spaces with dashes, removing leading and trailing dashes, and removing any invalid characters. If the resulting skill name is empty or if the resolved skill path is outside of the target base directory, the skill will be skipped for that agent.\`
-                );
+            for (const [file, content] of Object.entries(files)) {
+              const filePath = join(skillDir, file);
+              if (!isPathSafe(skillDir, filePath)) {
+                warn(\`Skipped writing "\${file}" for the "\${skillName}" skill because it resolves outside of \${skillDir}.\`);
+                continue;
               }
-            } `
+
+              await mkdir(dirname(filePath), { recursive: true });
+              await writeFile(filePath, content, "utf8");
+            }
+
+            writeLine(textColors.body.primary(\`Added the \${skillName} skill to \${skillDir}\`));
           }
-        </For>
+        }`}
         <Spacing />
-        {code`writeLine(bold(body("Done!")));`}
+        {code`writeLine(bold(textColors.body.primary("Done!")));`}
       </FunctionDeclaration>
     </TypescriptFile>
   );

@@ -37,6 +37,7 @@
     "./remove": "./dist/remove.mjs",
     "./run-local": "./dist/run-local.mjs",
     "./run-remote": "./dist/run-remote.mjs",
+    "./skills": "./dist/skills.mjs",
     "./start": "./dist/start.mjs",
     "./update": "./dist/update.mjs"
   }

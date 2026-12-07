@@ -31,6 +31,7 @@ import {
   TSDocDefaultValue,
   TSDocRemarks
 } from "@power-plant/alloy-js/typescript/components/tsdoc";
+import { getPrefix } from "@powerlines/plugin-alloy/helpers/prefix";
 import { usePowerlines } from "@shell-shock/core/contexts/power-plant";
 import { joinPaths } from "@stryke/path";
 import type { UpdatePluginContext } from "../types/plugin";
@@ -43,6 +44,7 @@ export function UpdateCommand() {
 
   return (
     <TypescriptFile
+      prefix={getPrefix(context)}
       path={joinPaths(context.entryPath, "update", "command.ts")}
       imports={{
         "node:os": "os",

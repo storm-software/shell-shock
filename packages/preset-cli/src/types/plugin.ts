@@ -182,7 +182,7 @@ export type CLIPresetOptions = Omit<ScriptPresetOptions, "globalOptions"> &
      * Configuration options for the `skills` plugin. This field allows you to customize the behavior of the `skills` plugin, which provides commands for managing and displaying the application's skills. You can specify the command name, and other related settings.
      *
      * @remarks
-     * If the `skills` plugin is enabled but the specified skills path does not exist, the plugin will be automatically disabled and a warning message will be logged. By default, the plugin looks for a `skills` directory in the current working directory.
+     * If the skills directory does not exist, the `skills` command is not added (a warning is logged when `skills.path` was set explicitly). By default, the plugin looks for a `skills` directory in the project root, then in the workspace root.
      */
     skills?: SkillsPluginOptions | false;
   };

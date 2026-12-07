@@ -30,39 +30,39 @@ catalog:
   "@power-plant/core": ^0.0.98
   "@power-plant/noop-output": ^0.0.77
   "@power-plant/schema": ^0.0.96
-  "@powerlines/core": ^0.48.137
-  "@powerlines/engine": ^0.49.139
-  "@powerlines/nx": ^0.13.258
-  "@powerlines/plugin-alloy": ^0.26.316
-  "@powerlines/plugin-automd": ^0.1.680
-  "@powerlines/plugin-deepkit": ^0.11.562
-  "@powerlines/plugin-env": ^0.16.427
-  "@powerlines/plugin-nodejs": ^0.1.628
-  "@powerlines/plugin-plugin": ^0.12.631
-  "@powerlines/plugin-power-plant": ^0.1.75
-  "@powerlines/plugin-style-dictionary": ^0.3.588
-  "@powerlines/plugin-tsdown": ^0.1.619
-  "@powerlines/plugin-untyped": ^0.2.634
-  "@powerlines/tsconfig": ^0.4.261
-  "@powerlines/tsdoc": ^0.2.209
-  "@powerlines/unplugin": ^0.0.185
-  "@sourcebook/config": ^0.0.12
-  "@storm-software/config": ^1.138.91
-  "@storm-software/config-tools": ^1.190.155
-  "@storm-software/cspell": ^0.46.222
-  "@storm-software/eslint": ^0.170.190
-  "@storm-software/eslint-plugin-pnpm": ^0.0.118
-  "@storm-software/eslint-plugin-tsdoc": ^0.0.118
-  "@storm-software/git-tools": ^2.133.0
-  "@storm-software/linting-tools": ^1.134.85
-  "@storm-software/markdownlint": ^0.30.310
-  "@storm-software/pnpm-tools": ^0.7.169
-  "@storm-software/prettier": ^0.59.208
-  "@storm-software/testing-tools": ^1.119.307
-  "@storm-software/tsconfig": ^0.48.221
-  "@storm-software/tsdoc": ^0.13.307
-  "@storm-software/untyped": ^0.24.297
-  "@storm-software/workspace-tools": ^1.297.25
+  "@powerlines/core": ^0.48.139
+  "@powerlines/engine": ^0.49.141
+  "@powerlines/nx": ^0.13.260
+  "@powerlines/plugin-alloy": ^0.26.318
+  "@powerlines/plugin-automd": ^0.1.682
+  "@powerlines/plugin-deepkit": ^0.11.564
+  "@powerlines/plugin-env": ^0.16.429
+  "@powerlines/plugin-nodejs": ^0.1.630
+  "@powerlines/plugin-plugin": ^0.12.633
+  "@powerlines/plugin-power-plant": ^0.1.77
+  "@powerlines/plugin-style-dictionary": ^0.3.590
+  "@powerlines/plugin-tsdown": ^0.1.621
+  "@powerlines/plugin-untyped": ^0.2.636
+  "@powerlines/tsconfig": ^0.4.263
+  "@powerlines/tsdoc": ^0.2.211
+  "@powerlines/unplugin": ^0.0.187
+  "@sourcebook/config": ^0.0.16
+  "@storm-software/config": ^1.138.96
+  "@storm-software/config-tools": ^1.190.160
+  "@storm-software/cspell": ^0.46.227
+  "@storm-software/eslint": ^0.170.196
+  "@storm-software/eslint-plugin-pnpm": ^0.0.123
+  "@storm-software/eslint-plugin-tsdoc": ^0.0.123
+  "@storm-software/git-tools": ^2.133.6
+  "@storm-software/linting-tools": ^1.134.91
+  "@storm-software/markdownlint": ^0.30.315
+  "@storm-software/pnpm-tools": ^0.7.174
+  "@storm-software/prettier": ^0.59.213
+  "@storm-software/testing-tools": ^1.119.312
+  "@storm-software/tsconfig": ^0.48.226
+  "@storm-software/tsdoc": ^0.13.312
+  "@storm-software/untyped": ^0.24.302
+  "@storm-software/workspace-tools": ^1.297.32
   "@stryke/cli": ^0.13.91
   "@stryke/convert": ^0.7.48
   "@stryke/fs": ^0.33.119
@@ -75,27 +75,27 @@ catalog:
   "@stryke/type-checks": ^0.6.50
   "@stryke/types": ^0.12.45
   "@swc-node/register": ^1.12.1
-  "@swc/core": ^1.16.21
-  "@swc/helpers": ^0.5.23
+  "@swc/core": ^1.16.30
+  "@swc/helpers": ^0.5.24
   "@types/eslint": ^9.6.1
   "@types/eslint__js": ^9.14.0
   "@types/jest": ^29.5.14
-  "@types/node": ^25.9.9
-  "@typescript-eslint/utils": ^8.72.1
+  "@types/node": ^25.9.12
+  "@typescript-eslint/utils": ^8.74.0
   "@typescript/native-preview": 7.0.0-dev.20251218.3
   automd: ^0.4.3
   chalk-string: ^4.0.0
   copyfiles: ^2.4.1
   defu: ^6.1.7
   esbuild: ^0.28.2
-  eslint: ^10.14.0
+  eslint: ^10.16.0
   eslint-doc-generator: ^3.7.1
   eslint-flat-config-utils: ^2.1.4
   eslint-plugin-eslint-plugin: ^7.6.2
   eslint-plugin-i18n-text: ^1.0.1
   eslint-rule-documentation: ^1.0.23
   eslint-typegen: ^2.3.2
-  figlet: ^1.12.0
+  figlet: ^1.13.0
   he: ^1.2.0
   jest: ^30.5.2
   jest-environment-jsdom: ^30.5.2
@@ -117,12 +117,12 @@ catalog:
   "@modelcontextprotocol/server": ^2.4.0
   normalize-html-whitespace: ^1.0.0
   nx: 23.1.0
-  parse5: ^8.1.0
-  powerlines: ^0.47.218
-  prettier: ^3.9.10
-  rimraf: ^6.1.3
+  parse5: ^8.1.1
+  powerlines: ^0.47.220
+  prettier: ^3.10.2
+  rimraf: ^6.1.4
   strip-ansi: ^7.2.0
-  style-dictionary: ^5.7.1
+  style-dictionary: ^5.8.0
   terminal-size: ^4.0.1
   ts-jest: ^29.4.15
   tsdown: ^0.22.14

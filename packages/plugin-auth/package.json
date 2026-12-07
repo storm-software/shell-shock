@@ -150,20 +150,22 @@
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.cts",
   "typings": "dist/index.d.mts",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "dependencies": {
     "@alloy-js/core": "catalog:",
     "@alloy-js/typescript": "catalog:",
+    "@napi-rs/keyring": "^2.1.2",
     "@power-plant/alloy-js": "catalog:",
     "@powerlines/plugin-alloy": "catalog:",
     "@powerlines/plugin-plugin": "catalog:",
     "@shell-shock/core": "workspace:*",
     "@stryke/path": "catalog:",
+    "open": "^10.2.0",
+    "openid-client": "^6.9.1",
     "powerlines": "catalog:",
-    "openid-client": "^6.8.4",
-    "@napi-rs/keyring": "^2.1.2",
-    "proper-lockfile": "^4.1.2",
-    "open": "^10.2.0"
+    "proper-lockfile": "^4.1.2"
   },
   "devDependencies": {
     "@types/node": "catalog:",

@@ -28,9 +28,6 @@ import { plugin as prompts } from "@shell-shock/plugin-prompts";
 import type { SkillsPluginOptions } from "@shell-shock/plugin-skills";
 import { plugin as skills } from "@shell-shock/plugin-skills";
 import { plugin as update } from "@shell-shock/plugin-update";
-import { joinPaths } from "@stryke/path/join";
-import { isSetObject } from "@stryke/type-checks/is-set-object";
-import { existsSync } from "node:fs";
 import type { Plugin } from "powerlines";
 import { enable } from "powerlines";
 import { cliBuiltinsGenerator, cliEntrypointGenerator } from "./generator";
@@ -62,12 +59,7 @@ export const plugin = <TContext extends CLIPresetContext = CLIPresetContext>(
     ),
     ...enable(
       skills<TContext>(options.skills as SkillsPluginOptions),
-      options.skills !== false &&
-        existsSync(
-          isSetObject(options.skills) && options.skills.path
-            ? options.skills.path
-            : joinPaths(process.cwd(), "skills")
-        )
+      options.skills !== false
     ),
     update<TContext>(options),
     {
