@@ -2,6 +2,16 @@
 
 # Changelog for Shell Shock - Plugin Skills
 
+## [0.0.28](https://github.com/storm-software/shell-shock/releases/tag/plugin-skills%400.0.28) (12/07/2026)
+
+### Bug Fixes
+
+- **preset-script:** Resolve issue with bare relative file path handling ([878790e](https://github.com/storm-software/shell-shock/commit/878790e))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.37**
+
 ## [0.0.27](https://github.com/storm-software/shell-shock/releases/tag/plugin-skills%400.0.27) (11/03/2026)
 
 ### Updated Dependencies

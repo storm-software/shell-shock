@@ -2,6 +2,12 @@
 
 # Changelog for Shell Shock - Nx
 
+## [0.0.110](https://github.com/storm-software/shell-shock/releases/tag/nx%400.0.110) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.37**
+
 ## [0.0.109](https://github.com/storm-software/shell-shock/releases/tag/nx%400.0.109) (11/03/2026)
 
 ### Bug Fixes

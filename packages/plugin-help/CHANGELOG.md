@@ -2,6 +2,14 @@
 
 # Changelog for Shell Shock - Plugin Help
 
+## [0.2.55](https://github.com/storm-software/shell-shock/releases/tag/plugin-help%400.2.55) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.37**
+- Updated **plugin-console** to **v0.2.41**
+- Updated **plugin-theme** to **v0.4.50**
+
 ## [0.2.54](https://github.com/storm-software/shell-shock/releases/tag/plugin-help%400.2.54) (11/03/2026)
 
 ### Updated Dependencies

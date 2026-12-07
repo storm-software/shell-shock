@@ -2,6 +2,16 @@
 
 # Changelog for Shell Shock - Plugin Auth
 
+## [0.0.3](https://github.com/storm-software/shell-shock/releases/tag/plugin-auth%400.0.3) (12/07/2026)
+
+### Bug Fixes
+
+- **preset-script:** Resolve issue with bare relative file path handling ([878790e](https://github.com/storm-software/shell-shock/commit/878790e))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.37**
+
 ## [0.0.2](https://github.com/storm-software/shell-shock/releases/tag/plugin-auth%400.0.2) (11/03/2026)
 
 ### Bug Fixes

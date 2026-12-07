@@ -2,6 +2,26 @@
 
 # Changelog for Shell Shock - Preset CLI
 
+## [0.9.49](https://github.com/storm-software/shell-shock/releases/tag/preset-cli%400.9.49) (12/07/2026)
+
+### Bug Fixes
+
+- **preset-script:** Resolve issue with bare relative file path handling ([878790e](https://github.com/storm-software/shell-shock/commit/878790e))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.37**
+- Updated **plugin-banner** to **v0.1.64**
+- Updated **plugin-changelog** to **v0.1.40**
+- Updated **plugin-completions** to **v0.4.45**
+- Updated **plugin-console** to **v0.2.41**
+- Updated **plugin-help** to **v0.2.55**
+- Updated **plugin-prompts** to **v0.3.78**
+- Updated **plugin-skills** to **v0.0.28**
+- Updated **plugin-theme** to **v0.4.50**
+- Updated **plugin-update** to **v0.1.82**
+- Updated **preset-script** to **v0.6.92**
+
 ## [0.9.48](https://github.com/storm-software/shell-shock/releases/tag/preset-cli%400.9.48) (11/03/2026)
 
 ### Features

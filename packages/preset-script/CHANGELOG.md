@@ -2,6 +2,16 @@
 
 # Changelog for Shell Shock - Preset Script
 
+## [0.6.92](https://github.com/storm-software/shell-shock/releases/tag/preset-script%400.6.92) (12/07/2026)
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.37**
+- Updated **plugin-banner** to **v0.1.64**
+- Updated **plugin-console** to **v0.2.41**
+- Updated **plugin-help** to **v0.2.55**
+- Updated **plugin-theme** to **v0.4.50**
+
 ## [0.6.91](https://github.com/storm-software/shell-shock/releases/tag/preset-script%400.6.91) (11/03/2026)
 
 ### Features

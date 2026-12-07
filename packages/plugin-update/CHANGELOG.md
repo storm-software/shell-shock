@@ -2,6 +2,16 @@
 
 # Changelog for Shell Shock - Plugin Update
 
+## [0.1.82](https://github.com/storm-software/shell-shock/releases/tag/plugin-update%400.1.82) (12/07/2026)
+
+### Bug Fixes
+
+- **preset-script:** Resolve issue with bare relative file path handling ([878790e](https://github.com/storm-software/shell-shock/commit/878790e))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.37**
+
 ## [0.1.81](https://github.com/storm-software/shell-shock/releases/tag/plugin-update%400.1.81) (11/03/2026)
 
 ### Updated Dependencies
