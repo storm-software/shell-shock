@@ -2,6 +2,12 @@
 
 # Changelog for Shell Shock - Core
 
+## [0.17.38](https://github.com/storm-software/shell-shock/releases/tag/core%400.17.38) (12/13/2026)
+
+### Updated Dependencies
+
+- Updated **schema** to **v0.0.17**
+
 ## [0.17.37](https://github.com/storm-software/shell-shock/releases/tag/core%400.17.37) (12/07/2026)
 
 ### Updated Dependencies

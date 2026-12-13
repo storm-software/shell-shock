@@ -2,6 +2,13 @@
 
 # Changelog for Shell Shock - Plugin Prompts
 
+## [0.3.79](https://github.com/storm-software/shell-shock/releases/tag/plugin-prompts%400.3.79) (12/13/2026)
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.38**
+- Updated **plugin-theme** to **v0.4.51**
+
 ## [0.3.78](https://github.com/storm-software/shell-shock/releases/tag/plugin-prompts%400.3.78) (12/07/2026)
 
 ### Updated Dependencies

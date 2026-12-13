@@ -2,6 +2,12 @@
 
 # Changelog for Shell Shock - Plugin Theme
 
+## [0.4.51](https://github.com/storm-software/shell-shock/releases/tag/plugin-theme%400.4.51) (12/13/2026)
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.38**
+
 ## [0.4.50](https://github.com/storm-software/shell-shock/releases/tag/plugin-theme%400.4.50) (12/07/2026)
 
 ### Updated Dependencies
