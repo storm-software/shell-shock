@@ -5,6 +5,7 @@ metadata:
     github-ref: refs/heads/main
     github-repo: https://github.com/github/awesome-copilot
     github-tree-sha: 946d7e1dd613c9c371d7022bdb774f0170b86c75
+    internal: "true"
 name: typescript-mcp-server-generator
 ---
 # Generate TypeScript MCP Server

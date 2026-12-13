@@ -47,48 +47,48 @@ catalog:
   "@powerlines/tsdoc": ^0.2.211
   "@powerlines/unplugin": ^0.0.187
   "@sourcebook/config": ^0.0.16
-  "@storm-software/config": ^1.138.96
-  "@storm-software/config-tools": ^1.190.160
-  "@storm-software/cspell": ^0.46.227
-  "@storm-software/eslint": ^0.170.196
-  "@storm-software/eslint-plugin-pnpm": ^0.0.123
-  "@storm-software/eslint-plugin-tsdoc": ^0.0.123
-  "@storm-software/git-tools": ^2.133.6
-  "@storm-software/linting-tools": ^1.134.91
-  "@storm-software/markdownlint": ^0.30.315
-  "@storm-software/pnpm-tools": ^0.7.174
-  "@storm-software/prettier": ^0.59.213
-  "@storm-software/testing-tools": ^1.119.312
-  "@storm-software/tsconfig": ^0.48.226
-  "@storm-software/tsdoc": ^0.13.312
-  "@storm-software/untyped": ^0.24.302
-  "@storm-software/workspace-tools": ^1.297.32
-  "@stryke/cli": ^0.13.91
-  "@stryke/convert": ^0.7.48
-  "@stryke/fs": ^0.33.119
-  "@stryke/hash": ^0.13.72
-  "@stryke/helpers": ^0.10.57
-  "@stryke/json": ^0.15.41
-  "@stryke/path": ^0.29.44
-  "@stryke/resolve": ^0.0.34
-  "@stryke/string-format": ^0.17.59
-  "@stryke/type-checks": ^0.6.50
-  "@stryke/types": ^0.12.45
+  "@storm-software/config": ^1.138.97
+  "@storm-software/config-tools": ^1.190.161
+  "@storm-software/cspell": ^0.46.228
+  "@storm-software/eslint": ^0.170.197
+  "@storm-software/eslint-plugin-pnpm": ^0.0.124
+  "@storm-software/eslint-plugin-tsdoc": ^0.0.124
+  "@storm-software/git-tools": ^2.133.7
+  "@storm-software/linting-tools": ^1.134.92
+  "@storm-software/markdownlint": ^0.30.316
+  "@storm-software/pnpm-tools": ^0.7.175
+  "@storm-software/prettier": ^0.59.214
+  "@storm-software/testing-tools": ^1.119.313
+  "@storm-software/tsconfig": ^0.48.227
+  "@storm-software/tsdoc": ^0.13.313
+  "@storm-software/untyped": ^0.24.303
+  "@storm-software/workspace-tools": ^1.297.33
+  "@stryke/cli": ^0.13.92
+  "@stryke/convert": ^0.7.49
+  "@stryke/fs": ^0.33.120
+  "@stryke/hash": ^0.13.73
+  "@stryke/helpers": ^0.10.58
+  "@stryke/json": ^0.15.42
+  "@stryke/path": ^0.29.45
+  "@stryke/resolve": ^0.0.35
+  "@stryke/string-format": ^0.17.60
+  "@stryke/type-checks": ^0.6.51
+  "@stryke/types": ^0.12.46
   "@swc-node/register": ^1.12.1
   "@swc/core": ^1.16.30
   "@swc/helpers": ^0.5.24
   "@types/eslint": ^9.6.1
   "@types/eslint__js": ^9.14.0
   "@types/jest": ^29.5.14
-  "@types/node": ^25.9.12
-  "@typescript-eslint/utils": ^8.74.0
+  "@types/node": ^25.9.13
+  "@typescript-eslint/utils": ^8.75.0
   "@typescript/native-preview": 7.0.0-dev.20251218.3
   automd: ^0.4.3
   chalk-string: ^4.0.0
   copyfiles: ^2.4.1
   defu: ^6.1.7
   esbuild: ^0.28.2
-  eslint: ^10.16.0
+  eslint: ^10.17.0
   eslint-doc-generator: ^3.7.1
   eslint-flat-config-utils: ^2.1.4
   eslint-plugin-eslint-plugin: ^7.6.2
@@ -114,7 +114,7 @@ catalog:
   markdown-it-sub: ^2.0.0
   markdown-it-sup: ^2.0.0
   markdown-it-task-lists: ^2.1.1
-  "@modelcontextprotocol/server": ^2.4.0
+  "@modelcontextprotocol/server": ^2.5.0
   normalize-html-whitespace: ^1.0.0
   nx: 23.1.0
   parse5: ^8.1.1

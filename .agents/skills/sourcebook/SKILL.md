@@ -6,6 +6,7 @@ license: Apache-2.0
 metadata:
   author: storm-software
   version: "1.0.0"
+  internal: "true"
 ---
 
 # Sourcebook

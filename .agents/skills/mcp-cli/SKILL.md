@@ -5,6 +5,7 @@ metadata:
     github-ref: refs/heads/main
     github-repo: https://github.com/github/awesome-copilot
     github-tree-sha: 7f4ae3a3cf2b9bd394ac60ab93db4471e6a0b61b
+    internal: "true"
 name: mcp-cli
 ---
 # MCP-CLI
