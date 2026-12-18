@@ -2,6 +2,13 @@
 
 # Changelog for Shell Shock - Plugin Changelog
 
+## [0.1.42](https://github.com/storm-software/shell-shock/releases/tag/plugin-changelog%400.1.42) (12/18/2026)
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.39**
+- Updated **unified** to **v0.2.37**
+
 ## [0.1.41](https://github.com/storm-software/shell-shock/releases/tag/plugin-changelog%400.1.41) (12/13/2026)
 
 ### Updated Dependencies

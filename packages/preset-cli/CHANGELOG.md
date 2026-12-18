@@ -2,6 +2,22 @@
 
 # Changelog for Shell Shock - Preset CLI
 
+## [0.9.51](https://github.com/storm-software/shell-shock/releases/tag/preset-cli%400.9.51) (12/18/2026)
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.39**
+- Updated **plugin-banner** to **v0.1.66**
+- Updated **plugin-changelog** to **v0.1.42**
+- Updated **plugin-completions** to **v0.4.47**
+- Updated **plugin-console** to **v0.2.43**
+- Updated **plugin-help** to **v0.2.57**
+- Updated **plugin-prompts** to **v0.3.80**
+- Updated **plugin-skills** to **v0.0.30**
+- Updated **plugin-theme** to **v0.4.52**
+- Updated **plugin-update** to **v0.1.84**
+- Updated **preset-script** to **v0.6.94**
+
 ## [0.9.50](https://github.com/storm-software/shell-shock/releases/tag/preset-cli%400.9.50) (12/13/2026)
 
 ### Updated Dependencies

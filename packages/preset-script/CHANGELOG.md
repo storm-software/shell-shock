@@ -2,6 +2,20 @@
 
 # Changelog for Shell Shock - Preset Script
 
+## [0.6.94](https://github.com/storm-software/shell-shock/releases/tag/preset-script%400.6.94) (12/18/2026)
+
+### Bug Fixes
+
+- **plugin-mcp:** Update the MCP server so that it allows non-virtual commands ([5ec3812](https://github.com/storm-software/shell-shock/commit/5ec3812))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.39**
+- Updated **plugin-banner** to **v0.1.66**
+- Updated **plugin-console** to **v0.2.43**
+- Updated **plugin-help** to **v0.2.57**
+- Updated **plugin-theme** to **v0.4.52**
+
 ## [0.6.93](https://github.com/storm-software/shell-shock/releases/tag/preset-script%400.6.93) (12/13/2026)
 
 ### Updated Dependencies

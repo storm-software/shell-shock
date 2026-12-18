@@ -2,6 +2,13 @@
 
 # Changelog for Shell Shock - Unified
 
+## [0.2.37](https://github.com/storm-software/shell-shock/releases/tag/unified%400.2.37) (12/18/2026)
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.39**
+- Updated **plugin-theme** to **v0.4.52**
+
 ## [0.2.36](https://github.com/storm-software/shell-shock/releases/tag/unified%400.2.36) (12/13/2026)
 
 ### Updated Dependencies

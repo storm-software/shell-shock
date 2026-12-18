@@ -2,6 +2,16 @@
 
 # Changelog for Shell Shock - Plugin Auth
 
+## [0.0.5](https://github.com/storm-software/shell-shock/releases/tag/plugin-auth%400.0.5) (12/18/2026)
+
+### Bug Fixes
+
+- **plugin-mcp:** Update the MCP server so that it allows non-virtual commands ([5ec3812](https://github.com/storm-software/shell-shock/commit/5ec3812))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.39**
+
 ## [0.0.4](https://github.com/storm-software/shell-shock/releases/tag/plugin-auth%400.0.4) (12/13/2026)
 
 ### Updated Dependencies

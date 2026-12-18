@@ -1,6 +1,6 @@
 {
   "name": "@shell-shock/plugin-console",
-  "version": "0.2.42",
+  "version": "0.2.43",
   "private": false,
   "description": "A package containing a Shell Shock plugin to generate the `console` built-in module.",
   "keywords": [
