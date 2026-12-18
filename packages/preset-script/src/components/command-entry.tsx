@@ -82,6 +82,48 @@ export function CommandInvocation(props: { command: CommandTree }) {
   );
 }
 
+/**
+ * Routes to a sub-command when a non-virtual command has children and the next positional argument names one of them. Any other value falls through to the command's own arguments.
+ */
+export function SubcommandRoute(props: { command: CommandTree }) {
+  const { command } = props;
+
+  const context = usePowerlines<ScriptPresetContext>();
+  const index = 2 + command.segments.length;
+  const normalize = (value: string) =>
+    context.config.isCaseSensitive
+      ? value
+      : value.toLowerCase().replaceAll("-", "").replaceAll("_", "");
+
+  return (
+    <IfStatement
+      condition={code`args.length > ${index} && args[${index}] && !args[${index}].startsWith("-")`}>
+      {code`const subcommand = ${
+        context.config.isCaseSensitive
+          ? `args[${index}]`
+          : `args[${index}].toLowerCase().replaceAll("-", "").replaceAll("_", "")`
+      }; `}
+      <hbr />
+      <For
+        each={Object.values(command.children).filter(
+          child => !isDynamicPathSegment(child.segments.at(-1) ?? "")
+        )}
+        hardline>
+        {child =>
+          code`if (${[child.name, ...(child.alias ?? [])]
+            .map(name => `subcommand === "${normalize(name)}"`)
+            .join(" || ")}) {
+            const handle${pascalCase(child.name)} = await import("./${child.segments.at(
+              -1
+            )}").then(m => m.handler);
+            return handle${pascalCase(child.name)}(args);
+          }`
+        }
+      </For>
+    </IfStatement>
+  );
+}
+
 export interface CommandHandlerDeclarationProps {
   command: CommandTree;
   banner?: Children;
@@ -120,6 +162,10 @@ export function CommandHandlerDeclaration(
         async
         name="handler"
         parameters={[{ name: "args", type: "string[]", default: "useArgs()" }]}>
+        <Show when={Object.keys(command.children ?? {}).length > 0}>
+          <SubcommandRoute command={command} />
+          <Spacing />
+        </Show>
         <CommandParserLogic
           command={command}
           appSpecificEnvPrefix={context.config.appSpecificEnvPrefix}
