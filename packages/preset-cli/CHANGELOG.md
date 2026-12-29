@@ -2,6 +2,26 @@
 
 # Changelog for Shell Shock - Preset CLI
 
+## [0.9.52](https://github.com/storm-software/shell-shock/releases/tag/preset-cli%400.9.52) (12/29/2026)
+
+### Features
+
+- **plugin-vhs:** Initial check-in of the VHS plugin package ([cae2feb](https://github.com/storm-software/shell-shock/commit/cae2feb))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.40**
+- Updated **plugin-banner** to **v0.1.67**
+- Updated **plugin-changelog** to **v0.1.43**
+- Updated **plugin-completions** to **v0.4.48**
+- Updated **plugin-console** to **v0.2.44**
+- Updated **plugin-help** to **v0.2.58**
+- Updated **plugin-prompts** to **v0.3.81**
+- Updated **plugin-skills** to **v0.0.31**
+- Updated **plugin-theme** to **v0.4.53**
+- Updated **plugin-update** to **v0.1.85**
+- Updated **preset-script** to **v0.6.95**
+
 ## [0.9.51](https://github.com/storm-software/shell-shock/releases/tag/preset-cli%400.9.51) (12/18/2026)
 
 ### Updated Dependencies

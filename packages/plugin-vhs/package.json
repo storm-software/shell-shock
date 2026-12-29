@@ -1,6 +1,6 @@
 {
   "name": "@shell-shock/plugin-vhs",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": false,
   "description": "A package containing a Shell Shock plugin to record a terminal demo with Charm VHS and embed it in the project README.",
   "keywords": [

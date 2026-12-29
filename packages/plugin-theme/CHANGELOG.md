@@ -2,6 +2,16 @@
 
 # Changelog for Shell Shock - Plugin Theme
 
+## [0.4.53](https://github.com/storm-software/shell-shock/releases/tag/plugin-theme%400.4.53) (12/29/2026)
+
+### Features
+
+- **plugin-vhs:** Initial check-in of the VHS plugin package ([cae2feb](https://github.com/storm-software/shell-shock/commit/cae2feb))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.40**
+
 ## [0.4.52](https://github.com/storm-software/shell-shock/releases/tag/plugin-theme%400.4.52) (12/18/2026)
 
 ### Updated Dependencies

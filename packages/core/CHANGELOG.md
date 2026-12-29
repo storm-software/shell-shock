@@ -2,6 +2,16 @@
 
 # Changelog for Shell Shock - Core
 
+## [0.17.40](https://github.com/storm-software/shell-shock/releases/tag/core%400.17.40) (12/29/2026)
+
+### Features
+
+- **plugin-vhs:** Initial check-in of the VHS plugin package ([cae2feb](https://github.com/storm-software/shell-shock/commit/cae2feb))
+
+### Updated Dependencies
+
+- Updated **schema** to **v0.0.19**
+
 ## [0.17.39](https://github.com/storm-software/shell-shock/releases/tag/core%400.17.39) (12/18/2026)
 
 ### Updated Dependencies

@@ -2,6 +2,12 @@
 
 # Changelog for Shell Shock - Schema
 
+## [0.0.19](https://github.com/storm-software/shell-shock/releases/tag/schema%400.0.19) (12/29/2026)
+
+### Features
+
+- **plugin-vhs:** Initial check-in of the VHS plugin package ([cae2feb](https://github.com/storm-software/shell-shock/commit/cae2feb))
+
 ## [0.0.15](https://github.com/storm-software/shell-shock/releases/tag/schema%400.0.15) (11/03/2026)
 
 ### Features

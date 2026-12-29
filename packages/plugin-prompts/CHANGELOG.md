@@ -2,6 +2,17 @@
 
 # Changelog for Shell Shock - Plugin Prompts
 
+## [0.3.81](https://github.com/storm-software/shell-shock/releases/tag/plugin-prompts%400.3.81) (12/29/2026)
+
+### Features
+
+- **plugin-vhs:** Initial check-in of the VHS plugin package ([cae2feb](https://github.com/storm-software/shell-shock/commit/cae2feb))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.40**
+- Updated **plugin-theme** to **v0.4.53**
+
 ## [0.3.80](https://github.com/storm-software/shell-shock/releases/tag/plugin-prompts%400.3.80) (12/18/2026)
 
 ### Updated Dependencies

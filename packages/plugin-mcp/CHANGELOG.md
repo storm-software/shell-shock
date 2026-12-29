@@ -2,6 +2,16 @@
 
 # Changelog for Shell Shock - Plugin Mcp
 
+## [0.1.18](https://github.com/storm-software/shell-shock/releases/tag/plugin-mcp%400.1.18) (12/29/2026)
+
+### Features
+
+- **plugin-vhs:** Initial check-in of the VHS plugin package ([cae2feb](https://github.com/storm-software/shell-shock/commit/cae2feb))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.40**
+
 ## [0.1.17](https://github.com/storm-software/shell-shock/releases/tag/plugin-mcp%400.1.17) (12/18/2026)
 
 ### Updated Dependencies

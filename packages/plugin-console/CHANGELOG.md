@@ -2,6 +2,17 @@
 
 # Changelog for Shell Shock - Plugin Console
 
+## [0.2.44](https://github.com/storm-software/shell-shock/releases/tag/plugin-console%400.2.44) (12/29/2026)
+
+### Features
+
+- **plugin-vhs:** Initial check-in of the VHS plugin package ([cae2feb](https://github.com/storm-software/shell-shock/commit/cae2feb))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.40**
+- Updated **plugin-theme** to **v0.4.53**
+
 ## [0.2.43](https://github.com/storm-software/shell-shock/releases/tag/plugin-console%400.2.43) (12/18/2026)
 
 ### Updated Dependencies

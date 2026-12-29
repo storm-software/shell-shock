@@ -2,6 +2,20 @@
 
 # Changelog for Shell Shock - Preset Script
 
+## [0.6.95](https://github.com/storm-software/shell-shock/releases/tag/preset-script%400.6.95) (12/29/2026)
+
+### Features
+
+- **plugin-vhs:** Initial check-in of the VHS plugin package ([cae2feb](https://github.com/storm-software/shell-shock/commit/cae2feb))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.40**
+- Updated **plugin-banner** to **v0.1.67**
+- Updated **plugin-console** to **v0.2.44**
+- Updated **plugin-help** to **v0.2.58**
+- Updated **plugin-theme** to **v0.4.53**
+
 ## [0.6.94](https://github.com/storm-software/shell-shock/releases/tag/preset-script%400.6.94) (12/18/2026)
 
 ### Bug Fixes

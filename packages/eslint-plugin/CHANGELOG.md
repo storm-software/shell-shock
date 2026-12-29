@@ -2,6 +2,12 @@
 
 # Changelog for Shell Shock - ESLint Plugin
 
+## [0.0.104](https://github.com/storm-software/shell-shock/releases/tag/eslint-plugin%400.0.104) (12/29/2026)
+
+### Features
+
+- **plugin-vhs:** Initial check-in of the VHS plugin package ([cae2feb](https://github.com/storm-software/shell-shock/commit/cae2feb))
+
 ## [0.0.94](https://github.com/storm-software/shell-shock/releases/tag/eslint-plugin%400.0.94) (10/05/2026)
 
 ### Miscellaneous
