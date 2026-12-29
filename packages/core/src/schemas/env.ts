@@ -38,6 +38,11 @@ export const envSchema = baseEnvSchema.extend({
     ...baseEnvSchema.shape.NO_COLOR.meta(),
     defaultValue: false
   }),
+  // Optional instead of defaulted: `false` turns colors off, while an absent
+  // value lets the terminal's color support be detected.
+  FORCE_COLOR: baseEnvSchema.shape.FORCE_COLOR.optional().meta({
+    ...baseEnvSchema.shape.FORCE_COLOR.meta()
+  }),
   FORCE_HYPERLINK: baseEnvSchema.shape.FORCE_HYPERLINK.default(false).meta({
     ...baseEnvSchema.shape.FORCE_HYPERLINK.meta(),
     defaultValue: false

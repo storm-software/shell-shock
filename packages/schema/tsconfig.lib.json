@@ -5,7 +5,11 @@
     "rootDir": ".",
     "outDir": "./out-tsc"
   },
-  "references": [],
+  "references": [
+    {
+      "path": "../../tools/config"
+    }
+  ],
   "include": [
     "src/**/*.ts",
     "src/**/*.tsx",

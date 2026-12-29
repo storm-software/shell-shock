@@ -9,9 +9,18 @@
     "isolatedModules": true
   },
   "references": [
-    { "path": "../plugin-theme/tsconfig.lib.json" },
-    { "path": "../plugin-console/tsconfig.lib.json" },
-    { "path": "../core/tsconfig.lib.json" }
+    {
+      "path": "../../tools/config"
+    },
+    {
+      "path": "../plugin-theme/tsconfig.lib.json"
+    },
+    {
+      "path": "../plugin-console/tsconfig.lib.json"
+    },
+    {
+      "path": "../core/tsconfig.lib.json"
+    }
   ],
   "include": [
     "src/**/*.ts",

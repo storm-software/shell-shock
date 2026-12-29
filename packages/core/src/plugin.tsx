@@ -52,7 +52,8 @@ import {
   args as argsGenerator,
   commands as commandsGenerator,
   options as optionsGenerator,
-  usage as usageGenerator
+  usage as usageGenerator,
+  vhs as vhsGenerator
 } from "./helpers/automd";
 import { getFramework } from "./helpers/get-framework";
 import {
@@ -88,6 +89,9 @@ import type { Options } from "./types/config";
 import type { Context } from "./types/context";
 
 const MAX_DEPTH = 50;
+
+/** The `vhs` generators registered by this plugin, which may be registered again for each environment or run. */
+const vhsGenerators = new WeakSet<object>();
 
 /**
  * The core Powerlines plugin to build Shell Shock projects.
@@ -497,6 +501,13 @@ export const plugin = <TContext extends Context = Context>(
             throw new Error("Invalid environment variable schema extracted.");
           }
 
+          // Powerlines combines the `required` lists of its own schema and ours, so
+          // the optional `FORCE_COLOR` would still make every command fail without it.
+          this.env.config.schema.required =
+            this.env.config.schema.required?.filter(
+              name => name !== "FORCE_COLOR"
+            );
+
           const env = getProperties(this.env.config);
           this.globalOptions
             .filter(option => isSetString(option.env) && !env[option.env])
@@ -656,6 +667,14 @@ export const plugin = <TContext extends Context = Context>(
       name: "shell-shock/core:docs",
       configResolved() {
         this.config.automd ??= {};
+
+        const existing = this.config.automd.generators?.vhs;
+        if (this.config.recording && existing && !vhsGenerators.has(existing)) {
+          throw new Error(
+            "The AutoMD generator name `vhs` is reserved for the terminal recording, but another `vhs` generator is already registered. Please rename it in the `automd.generators` option."
+          );
+        }
+
         this.config.automd.generators = {
           ...(this.config.automd.generators ?? {}),
           commands: commandsGenerator(this),
@@ -663,6 +682,12 @@ export const plugin = <TContext extends Context = Context>(
           options: optionsGenerator(this),
           args: argsGenerator(this)
         };
+
+        if (this.config.recording) {
+          const generator = vhsGenerator(this);
+          vhsGenerators.add(generator);
+          this.config.automd.generators.vhs = generator;
+        }
       },
       async docs() {
         this.debug(

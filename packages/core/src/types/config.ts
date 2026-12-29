@@ -54,6 +54,26 @@ type BuildOptions = Pick<
   | "tsconfigRaw"
 >;
 
+/**
+ * A terminal recording that the `vhs` AutoMD generator embeds in a README.
+ */
+export interface DocsRecording {
+  /**
+   * The application title, used to describe the image.
+   */
+  title: string;
+
+  /**
+   * The absolute path of the README.
+   */
+  readme?: string;
+
+  /**
+   * The absolute path of the recorded image. The generator keeps the current contents of its marker until this is set.
+   */
+  image?: string;
+}
+
 export interface DocsOptions {
   /**
    * A URL to the application documentation or reference.
@@ -199,6 +219,11 @@ export type ResolvedConfig = TsdownPluginResolvedConfig &
      * The URL(s) to the command-line interface application's reference documentation.
      */
     docs: DocsOptions;
+
+    /**
+     * The terminal recording to embed in a README, when a plugin provides one.
+     */
+    recording?: DocsRecording;
 
     /**
      * The command-line application specific environment variable prefix used for automatically assigning environment variables to command options.

@@ -8,17 +8,42 @@
     "rootDir": "."
   },
   "references": [
-    { "path": "../preset-script/tsconfig.lib.json" },
-    { "path": "../plugin-update/tsconfig.lib.json" },
-    { "path": "../plugin-theme/tsconfig.lib.json" },
-    { "path": "../plugin-skills/tsconfig.lib.json" },
-    { "path": "../plugin-prompts/tsconfig.lib.json" },
-    { "path": "../plugin-help/tsconfig.lib.json" },
-    { "path": "../plugin-console/tsconfig.lib.json" },
-    { "path": "../plugin-completions/tsconfig.lib.json" },
-    { "path": "../plugin-changelog/tsconfig.lib.json" },
-    { "path": "../plugin-banner/tsconfig.lib.json" },
-    { "path": "../core/tsconfig.lib.json" }
+    {
+      "path": "../../tools/config"
+    },
+    {
+      "path": "../preset-script/tsconfig.lib.json"
+    },
+    {
+      "path": "../plugin-update/tsconfig.lib.json"
+    },
+    {
+      "path": "../plugin-theme/tsconfig.lib.json"
+    },
+    {
+      "path": "../plugin-skills/tsconfig.lib.json"
+    },
+    {
+      "path": "../plugin-prompts/tsconfig.lib.json"
+    },
+    {
+      "path": "../plugin-help/tsconfig.lib.json"
+    },
+    {
+      "path": "../plugin-console/tsconfig.lib.json"
+    },
+    {
+      "path": "../plugin-completions/tsconfig.lib.json"
+    },
+    {
+      "path": "../plugin-changelog/tsconfig.lib.json"
+    },
+    {
+      "path": "../plugin-banner/tsconfig.lib.json"
+    },
+    {
+      "path": "../core/tsconfig.lib.json"
+    }
   ],
   "include": [
     "src/**/*.ts",

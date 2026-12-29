@@ -1,0 +1,28 @@
+{
+  "name": "plugin-vhs",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "packages/plugin-vhs/src",
+  "targets": {
+    "nx-release-publish": {
+      "executor": "@storm-software/workspace-tools:npm-publish"
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/plugin-vhs",
+        "command": "node --experimental-vm-modules ../../node_modules/jest/bin/jest.js --config jest.config.mjs"
+      }
+    },
+    "test-smoke": {
+      "cache": false,
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "packages/plugin-vhs",
+        "command": "node tests/smoke.mjs"
+      },
+      "dependsOn": ["build"]
+    }
+  },
+  "tags": ["platform:node"]
+}

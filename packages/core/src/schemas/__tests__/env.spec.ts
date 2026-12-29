@@ -10,7 +10,6 @@ const requiredBuildEnv = {
   ORGANIZATION: "example",
   DEBUG: false,
   TEST: false,
-  FORCE_COLOR: false,
   STACKTRACE: false
 };
 
@@ -25,6 +24,17 @@ describe("Shell Shock environment defaults", () => {
       INCLUDE_ERROR_DATA: false,
       CI: false
     });
+  });
+
+  it("leaves an absent FORCE_COLOR undefined, so that color support is detected", () => {
+    expect(envSchema.parse(requiredBuildEnv).FORCE_COLOR).toBeUndefined();
+    expect(
+      envSchema.parse({ ...requiredBuildEnv, FORCE_COLOR: false }).FORCE_COLOR
+    ).toBe(false);
+    expect(
+      envSchema.parse({ ...requiredBuildEnv, FORCE_COLOR: 3 }).FORCE_COLOR
+    ).toBe(3);
+    expect(envSchema.shape.FORCE_COLOR.meta()).toMatchObject({ runtime: true });
   });
 
   it("preserves explicitly enabled runtime flags", () => {

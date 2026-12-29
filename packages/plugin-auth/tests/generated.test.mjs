@@ -298,10 +298,9 @@ test("executed state builtin without the plugin rejects protected handlers", asy
   );
 });
 
-// A full preset-script import currently reaches an unrelated undeclared
-// @deepkit/type dependency through the core utility barrel. Exercise the actual
-// rendered shared execution boundary with the same static path/runtime segments
-// used by the preset's CommandInvocation, without bypassing the auth guard.
+// Exercise the actual rendered shared execution boundary with the same static
+// path/runtime segments used by the preset's CommandInvocation, without
+// bypassing the auth guard.
 test("executed state builtin preserves inherited protection for a dynamic route", async t => {
   const { ctx, inspect } = inheritedCommandContext();
   const { state, auth } = await executeRenderedState(t, ctx);

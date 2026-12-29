@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "out-tsc/tsconfig.tsbuildinfo",
+    "outDir": "./out-tsc",
+    "rootDir": ".",
+    "types": ["node"]
+  },
+  "references": [
+    {
+      "path": "../../tools/config"
+    },
+    {
+      "path": "../core/tsconfig.lib.json"
+    }
+  ],
+  "include": ["src/**/*.ts", "powerlines.config.ts", "powerlines.d.ts"],
+  "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts"]
+}

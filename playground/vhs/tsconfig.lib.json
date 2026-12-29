@@ -1,0 +1,24 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "out-tsc/tsconfig.tsbuildinfo",
+    "jsx": "preserve",
+    "types": ["node"],
+    "outDir": "./out-tsc",
+    "rootDir": "."
+  },
+  "references": [
+    { "path": "../../packages/plugin-vhs/tsconfig.lib.json" },
+    { "path": "../../packages/core/tsconfig.lib.json" },
+    { "path": "../../packages/preset-cli/tsconfig.lib.json" },
+    { "path": "../../packages/nx/tsconfig.lib.json" }
+  ],
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "shell-shock.config.ts",
+    "shell-shock.d.ts",
+    "shell-shock.modules.d.ts"
+  ],
+  "exclude": ["jest.config.ts", "src/**/*.spec.ts", "src/**/*.test.ts"]
+}

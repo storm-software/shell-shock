@@ -28,6 +28,7 @@ The core plugin is the default command discovery. When `input` is empty, the plu
 | `@shell-shock/plugin-update` | Update command |
 | `@shell-shock/plugin-skills` | Agent skills command |
 | `@shell-shock/plugin-mcp` | MCP server command |
+| `@shell-shock/plugin-vhs` | Terminal demo for the project README |
 | `@shell-shock/schema` | Command tree schema |
 | `@shell-shock/unified` | Terminal HTML and Markdown renderers |
 | `@shell-shock/eslint-plugin` | Command-file lint rules |

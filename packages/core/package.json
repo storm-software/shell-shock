@@ -429,6 +429,7 @@
     "@alloy-js/core": "catalog:",
     "@alloy-js/markdown": "catalog:",
     "@alloy-js/typescript": "catalog:",
+    "@deepkit/type": "catalog:",
     "@power-plant/alloy-js": "catalog:",
     "@power-plant/core": "catalog:",
     "@power-plant/schema": "catalog:",
@@ -452,7 +453,6 @@
     "@stryke/string-format": "catalog:",
     "@stryke/type-checks": "catalog:",
     "@stryke/types": "catalog:",
-    "automd": "catalog:",
     "defu": "catalog:",
     "jiti": "catalog:",
     "powerlines": "catalog:",
@@ -463,7 +463,8 @@
   },
   "devDependencies": {
     "@powerlines/plugin-plugin": "catalog:",
-    "@types/node": "catalog:"
+    "@types/node": "catalog:",
+    "automd": "catalog:"
   },
   "publishConfig": {
     "access": "public"

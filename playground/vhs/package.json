@@ -1,0 +1,17 @@
+{
+  "name": "@shell-shock-playground/vhs",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "A playground package containing a command-line application that records its README demo with VHS.",
+  "private": true,
+  "bin": { "playground-vhs": "./dist/bin.mjs" },
+  "dependencies": {
+    "@shell-shock/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@shell-shock/nx": "workspace:*",
+    "@shell-shock/plugin-vhs": "workspace:*",
+    "@shell-shock/preset-cli": "workspace:*",
+    "@types/node": "catalog:"
+  }
+}

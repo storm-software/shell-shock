@@ -20,7 +20,8 @@ import { code, For, Show } from "@alloy-js/core";
 import { Heading } from "@alloy-js/markdown";
 import { Spacing } from "@power-plant/alloy-js/core/components/spacing";
 import { renderString } from "@powerlines/plugin-alloy/render";
-import { defineGenerator } from "automd";
+import type { AutoMDPluginOptions } from "@powerlines/plugin-automd";
+import { dirname, relative } from "node:path";
 import type { CommandDocsUsageExampleProps } from "../components/docs";
 import {
   CommandArgumentDocs,
@@ -30,6 +31,13 @@ import {
 } from "../components/docs";
 import { getAppTitle } from "../plugin-utils";
 import type { Context } from "../types/context";
+
+type PluginGenerator = NonNullable<AutoMDPluginOptions["generators"]>[string];
+
+/** A generator for the AutoMD version bundled with the Powerlines plugin, which does not export its type. */
+export interface AutoMDGenerator extends PluginGenerator {}
+
+const defineGenerator = (generator: AutoMDGenerator) => generator;
 
 /**
  * AutoMD generator to generate CLI command documentation
@@ -197,5 +205,37 @@ export const args = (context: Context) =>
           <CommandArgumentDocs command={context.commands[ctx.args.command]!} />
         )
       };
+    }
+  });
+
+/**
+ * AutoMD generator to embed the terminal recording provided by a plugin.
+ *
+ * @param context - The generator context.
+ * @returns The generated image, or the current contents of the marker when there is no recording.
+ */
+export const vhs = (context: Context) =>
+  defineGenerator({
+    name: "vhs",
+    generate({ block }) {
+      const { title, readme, image } = context.config.recording ?? {};
+      if (!readme || !image) {
+        return { contents: block.contents };
+      }
+
+      const alt = `${title} demo`
+        .replace(/\s+/g, " ")
+        .replace(/[\\`*_[\]<>&]/g, String.raw`\$&`);
+      const url = relative(dirname(readme), image)
+        .split(/[/\\]/)
+        .map(segment =>
+          encodeURIComponent(segment).replace(
+            /[()]/g,
+            char => `%${char.charCodeAt(0).toString(16)}`
+          )
+        )
+        .join("/");
+
+      return { contents: `![${alt}](${url})` };
     }
   });
