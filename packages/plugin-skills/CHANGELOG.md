@@ -2,6 +2,12 @@
 
 # Changelog for Shell Shock - Plugin Skills
 
+## [0.0.32](https://github.com/storm-software/shell-shock/releases/tag/plugin-skills%400.0.32) (12/30/2026)
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.41**
+
 ## [0.0.31](https://github.com/storm-software/shell-shock/releases/tag/plugin-skills%400.0.31) (12/29/2026)
 
 ### Features

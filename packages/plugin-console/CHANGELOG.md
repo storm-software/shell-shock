@@ -2,6 +2,13 @@
 
 # Changelog for Shell Shock - Plugin Console
 
+## [0.2.45](https://github.com/storm-software/shell-shock/releases/tag/plugin-console%400.2.45) (12/30/2026)
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.41**
+- Updated **plugin-theme** to **v0.4.54**
+
 ## [0.2.44](https://github.com/storm-software/shell-shock/releases/tag/plugin-console%400.2.44) (12/29/2026)
 
 ### Features

@@ -2,6 +2,14 @@
 
 # Changelog for Shell Shock - Plugin Banner
 
+## [0.1.68](https://github.com/storm-software/shell-shock/releases/tag/plugin-banner%400.1.68) (12/30/2026)
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.41**
+- Updated **plugin-console** to **v0.2.45**
+- Updated **plugin-theme** to **v0.4.54**
+
 ## [0.1.67](https://github.com/storm-software/shell-shock/releases/tag/plugin-banner%400.1.67) (12/29/2026)
 
 ### Features

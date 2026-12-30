@@ -2,6 +2,12 @@
 
 # Changelog for Shell Shock - Plugin Vhs
 
+## [0.0.3](https://github.com/storm-software/shell-shock/releases/tag/plugin-vhs%400.0.3) (12/30/2026)
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.41**
+
 ## [0.0.2](https://github.com/storm-software/shell-shock/releases/tag/plugin-vhs%400.0.2) (12/29/2026)
 
 ### Features

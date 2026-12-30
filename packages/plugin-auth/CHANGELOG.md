@@ -2,6 +2,12 @@
 
 # Changelog for Shell Shock - Plugin Auth
 
+## [0.0.7](https://github.com/storm-software/shell-shock/releases/tag/plugin-auth%400.0.7) (12/30/2026)
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.41**
+
 ## [0.0.6](https://github.com/storm-software/shell-shock/releases/tag/plugin-auth%400.0.6) (12/29/2026)
 
 ### Features

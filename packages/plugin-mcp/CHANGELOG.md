@@ -2,6 +2,12 @@
 
 # Changelog for Shell Shock - Plugin Mcp
 
+## [0.1.19](https://github.com/storm-software/shell-shock/releases/tag/plugin-mcp%400.1.19) (12/30/2026)
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.41**
+
 ## [0.1.18](https://github.com/storm-software/shell-shock/releases/tag/plugin-mcp%400.1.18) (12/29/2026)
 
 ### Features

@@ -2,6 +2,16 @@
 
 # Changelog for Shell Shock - Plugin Update
 
+## [0.1.86](https://github.com/storm-software/shell-shock/releases/tag/plugin-update%400.1.86) (12/30/2026)
+
+### Features
+
+- **preset-tui:** Initial check-in of the TUI preset ([4ab643a](https://github.com/storm-software/shell-shock/commit/4ab643a))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.41**
+
 ## [0.1.85](https://github.com/storm-software/shell-shock/releases/tag/plugin-update%400.1.85) (12/29/2026)
 
 ### Features

@@ -2,6 +2,16 @@
 
 # Changelog for Shell Shock - Core
 
+## [0.17.41](https://github.com/storm-software/shell-shock/releases/tag/core%400.17.41) (12/30/2026)
+
+### Features
+
+- **preset-tui:** Initial check-in of the TUI preset ([4ab643a](https://github.com/storm-software/shell-shock/commit/4ab643a))
+
+### Updated Dependencies
+
+- Updated **schema** to **v0.0.20**
+
 ## [0.17.40](https://github.com/storm-software/shell-shock/releases/tag/core%400.17.40) (12/29/2026)
 
 ### Features

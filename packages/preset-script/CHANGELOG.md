@@ -2,6 +2,20 @@
 
 # Changelog for Shell Shock - Preset Script
 
+## [0.6.96](https://github.com/storm-software/shell-shock/releases/tag/preset-script%400.6.96) (12/30/2026)
+
+### Features
+
+- **preset-tui:** Initial check-in of the TUI preset ([4ab643a](https://github.com/storm-software/shell-shock/commit/4ab643a))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.41**
+- Updated **plugin-banner** to **v0.1.68**
+- Updated **plugin-console** to **v0.2.45**
+- Updated **plugin-help** to **v0.2.59**
+- Updated **plugin-theme** to **v0.4.54**
+
 ## [0.6.95](https://github.com/storm-software/shell-shock/releases/tag/preset-script%400.6.95) (12/29/2026)
 
 ### Features

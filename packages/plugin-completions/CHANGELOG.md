@@ -2,6 +2,12 @@
 
 # Changelog for Shell Shock - Plugin Completions
 
+## [0.4.49](https://github.com/storm-software/shell-shock/releases/tag/plugin-completions%400.4.49) (12/30/2026)
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.41**
+
 ## [0.4.48](https://github.com/storm-software/shell-shock/releases/tag/plugin-completions%400.4.48) (12/29/2026)
 
 ### Features

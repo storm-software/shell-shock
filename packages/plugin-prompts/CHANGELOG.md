@@ -2,6 +2,17 @@
 
 # Changelog for Shell Shock - Plugin Prompts
 
+## [0.3.82](https://github.com/storm-software/shell-shock/releases/tag/plugin-prompts%400.3.82) (12/30/2026)
+
+### Features
+
+- **preset-tui:** Initial check-in of the TUI preset ([4ab643a](https://github.com/storm-software/shell-shock/commit/4ab643a))
+
+### Updated Dependencies
+
+- Updated **core** to **v0.17.41**
+- Updated **plugin-theme** to **v0.4.54**
+
 ## [0.3.81](https://github.com/storm-software/shell-shock/releases/tag/plugin-prompts%400.3.81) (12/29/2026)
 
 ### Features
