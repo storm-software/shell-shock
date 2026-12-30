@@ -668,7 +668,7 @@ export function UpdateFunctionDeclaration() {
       <TypeDeclaration
         export
         name="UpdateOptions"
-        doc="Options for the `update` handler function.">{code`UpdateBaseOptions & GetPackageManagerOptions & Parameters<typeof spawn>[1];`}</TypeDeclaration>
+        doc="Options for the `update` handler function.">{code`Partial<UpdateBaseOptions> & GetPackageManagerOptions & Exclude<Parameters<typeof spawn>[1], number>;`}</TypeDeclaration>
       <Spacing />
       <TSDoc heading="Update the application dependencies.">
         <TSDocRemarks>
@@ -704,27 +704,19 @@ export function UpdateFunctionDeclaration() {
           name="args"
           initializer={code`await getUpdateCommand(packageManager, options.cwd); `}
         />
-        <hbr />
-        <VarDeclaration let name="output" initializer={code`""; `} />
-        <hbr />
-        {code`await spawn(
-          \`\${packageManager}\${isWindows && packageManager !== "bun" ? ".cmd" : ""}\`,
-          [args.join(" ")],
-          {
-            ...options,
-            env: {
-              ...options.env,
-              ...(packageManager === "pnpm" ? { npm_config_strict_peer_dependencies: false } : null),
-            },
-            stdout: (data: string) => {
-              options.stdout?.(data);
-              output += data;
-            },
-            stderr: (data: string) => {
-              options.stderr?.(data);
-            },
+        <Spacing />
+        {code`const result = await spawn([packageManager, ...args], {
+          ...options,
+          env: {
+            ...options.env,
+            ...(packageManager === "pnpm" ? { npm_config_strict_peer_dependencies: "false" } : null),
           },
-        ); `}
+        });
+        options.stdout?.(result.stdout);
+        options.stderr?.(result.stderr);
+        if (result.code !== 0) {
+          throw new Error(result.stderr.trim() || \`\${packageManager} exited with code \${result.code}\`);
+        } `}
       </FunctionDeclaration>
     </>
   );
@@ -782,6 +774,11 @@ export function IsCheckForUpdatesRequiredFunctionDeclaration() {
           {code`return false; `}
         </IfStatement>
         <Spacing />
+        <Show when={context.config.update.staleTime < 0}>
+          {code`// Updates are only checked for by the update command.
+          return false; `}
+          <Spacing />
+        </Show>
         <VarDeclaration
           const
           name="filePath"
@@ -794,21 +791,16 @@ export function IsCheckForUpdatesRequiredFunctionDeclaration() {
             type="{ timestamp: number; }"
             initializer={code` JSON.parse(await readFile(filePath, "utf8")); `}
           />
-          <IfStatement condition={code`!file.timestamp`}>
-            {code`await updateVersionCheckFile();
-            return true; `}
-          </IfStatement>
-          <ElseIfClause
-            condition={code`new Date().getTime() - file.timestamp < ${
+          <IfStatement
+            condition={code`file.timestamp && new Date().getTime() - file.timestamp < ${
               context.config.update.staleTime
             }`}>
             {code`return false; `}
-          </ElseIfClause>
+          </IfStatement>
         </IfStatement>
-        <ElseClause>
-          {code`await updateVersionCheckFile();
-          return true; `}
-        </ElseClause>
+        <Spacing />
+        {code`await updateVersionCheckFile();
+        return true; `}
       </FunctionDeclaration>
     </>
   );

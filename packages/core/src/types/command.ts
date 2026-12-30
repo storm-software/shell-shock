@@ -373,6 +373,14 @@ export interface CommandConfig extends CommandBase {
    */
   entry: ResolvedEntryFileReference;
 
+  /**
+   * The path to a module that renders a custom screen for the command.
+   *
+   * @remarks
+   * If not provided, this is set to the `view.ts` or `view.tsx` file beside the command's input file when one exists. It is only used by presets that render a terminal user interface.
+   */
+  view?: string;
+
   tags?: CommandMetadata["tags"];
 }
 

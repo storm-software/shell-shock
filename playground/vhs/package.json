@@ -4,11 +4,10 @@
   "type": "module",
   "description": "A playground package containing a command-line application that records its README demo with VHS.",
   "private": true,
-  "bin": {
-    "playground-vhs": "./dist/bin.mjs"
-  },
+  "bin": { "playground-vhs": "./dist/bin.mjs" },
   "dependencies": {
-    "@shell-shock/core": "workspace:*"
+    "@shell-shock/core": "workspace:*",
+    "@shell-shock/plugin-theme": "workspace:*"
   },
   "devDependencies": {
     "@powerlines/plugin-env": "catalog:",

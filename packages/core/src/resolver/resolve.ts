@@ -295,6 +295,16 @@ async function preprocess<TContext extends Context>(
       );
     }
 
+    const directory = dirname(command.entry.input.file);
+    const view =
+      command.view ??
+      ["view.ts", "view.tsx"]
+        .map(name => join(directory, name))
+        .find(file => context.fs.existsSync(file));
+    if (view) {
+      output.view = view;
+    }
+
     context.debug(
       `Resolving CLI command schema: ${command.id} (file: ${replacePath(
         command.entry.input.file,

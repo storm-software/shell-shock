@@ -35,6 +35,7 @@ import { getGlobalOptions } from "./helpers/get-global-options";
 import type { CLIPresetContext, CLIPresetOptions } from "./types/plugin";
 
 export { cliBuiltinsGenerator, cliEntrypointGenerator } from "./generator";
+export type { CLIEntrypointGeneratorOptions } from "./generator";
 
 /**
  * The Shell Shock CLI Preset plugin.

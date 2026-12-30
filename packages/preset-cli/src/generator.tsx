@@ -16,9 +16,11 @@
 
  ------------------------------------------------------------------- */
 
+import type { Children } from "@alloy-js/core";
 import { code, For, Show } from "@alloy-js/core";
 import { VarDeclaration } from "@alloy-js/typescript";
 import { Spacing } from "@power-plant/alloy-js/core/components";
+import type { CommandGeneratorOptions } from "@shell-shock/core/helpers/power-plant";
 import {
   defineCommandGenerator,
   renderCommandTemplate
@@ -63,6 +65,13 @@ export const cliBuiltinsGenerator = defineCommandGenerator({
   }
 });
 
+export interface CLIEntrypointGeneratorOptions extends CommandGeneratorOptions {
+  /**
+   * Code that runs before the command router. The command-line arguments are in `args`.
+   */
+  beforeRouter?: Children;
+}
+
 /**
  * Power Plant generator for Shell Shock CLI preset entrypoint modules.
  *
@@ -77,7 +86,7 @@ export const cliEntrypointGenerator = defineCommandGenerator({
     version: "1.0",
     tags: ["shell-shock", "cli", "alloy-js", "entrypoint"]
   },
-  generator: async (_commands, options) => {
+  generator: async (_commands, options: CLIEntrypointGeneratorOptions) => {
     const context = options.context;
 
     await renderCommandTemplate(
@@ -118,6 +127,11 @@ export const cliEntrypointGenerator = defineCommandGenerator({
               initializer={code`useArgs();`}
             />
             <hbr />
+            <Show when={Boolean(options.beforeRouter)}>
+              <Spacing />
+              {options.beforeRouter}
+              <Spacing />
+            </Show>
             <CommandRouter segments={[]} commands={context.commands ?? {}} />
             <hbr />
           </Show>

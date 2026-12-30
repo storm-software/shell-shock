@@ -73,6 +73,20 @@
         "default": "./dist/components/index.mjs"
       }
     },
+    "./components/changelog-builtin": {
+      "require": {
+        "types": "./dist/components/changelog-builtin.d.cts",
+        "default": "./dist/components/changelog-builtin.cjs"
+      },
+      "import": {
+        "types": "./dist/components/changelog-builtin.d.mts",
+        "default": "./dist/components/changelog-builtin.mjs"
+      },
+      "default": {
+        "types": "./dist/components/changelog-builtin.d.mts",
+        "default": "./dist/components/changelog-builtin.mjs"
+      }
+    },
     "./components/changelog-command": {
       "require": {
         "types": "./dist/components/changelog-command.d.cts",

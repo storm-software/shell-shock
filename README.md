@@ -147,7 +147,7 @@ information.
 
 ## Plug-Ins
 
-Nx packages in the root `package.json` include `@nx/js`, `@nx/jest`, `@nx/eslint`, `@nx/plugin`, and `@nx/workspace`. Shell Shock libraries live under `packages/`. The CLI presets are `@shell-shock/preset-cli` and `@shell-shock/preset-script`.
+Nx packages in the root `package.json` include `@nx/js`, `@nx/jest`, `@nx/eslint`, `@nx/plugin`, and `@nx/workspace`. Shell Shock libraries live under `packages/`. The CLI presets are `@shell-shock/preset-cli`, `@shell-shock/preset-script`, and `@shell-shock/preset-tui`, which adds a full-screen terminal user interface to `preset-cli`.
 
 <div align="right">[ <a href="#table-of-contents">Back to top ▲</a> ]</div>
 <br />

@@ -37,18 +37,21 @@ import type { CLIPresetContext } from "../types/plugin";
  */
 export function ExecuteUpdateFunctionDeclaration() {
   const context = usePowerlines<CLIPresetContext>();
+  const updateType = context.config.updateType ?? "confirm";
 
   return (
-    <Show when={context.config.updateType !== false}>
+    <Show when={updateType !== false}>
       <FunctionDeclaration
         export
         async
         name="executeUpdate"
+        parameters={[{ name: "force", type: "boolean", default: "false" }]}
         doc={`Run update processing for the ${getAppTitle(
           context,
           true
         )} application.`}>
-        <IfStatement condition={code`await isCheckForUpdatesRequired()`}>
+        <IfStatement
+          condition={code`force || (await isCheckForUpdatesRequired())`}>
           <VarDeclaration
             const
             name="spinner"
@@ -72,11 +75,7 @@ export function ExecuteUpdateFunctionDeclaration() {
           <ElseIfClause
             condition={code`!(result as CheckForUpdatesSuccessResult)?.isUpToDate`}>
             <Show
-              when={
-                context.config.updateType !== false &&
-                (context.config.updateType === "confirm" ||
-                  context.config.updateType === "manual")
-              }
+              when={updateType === "confirm" || updateType === "manual"}
               fallback={
                 <>
                   {code`spinner.stop();
@@ -113,20 +112,15 @@ export function ExecuteUpdateFunctionDeclaration() {
                 warn(\`A new version of ${getAppTitle(
                   context,
                   true
-                )} is available: \${red(\`v\${(result as CheckForUpdatesSuccessResult).currentVersion}\`)} \${textColors.body.tertiary("➜")} \${green(\`v\${(result as CheckForUpdatesSuccessResult).latestVersion}\`)}\${(result as CheckForUpdatesSuccessResult).package.date ? textColors.body.tertiary(\` (updated on \${(result as CheckForUpdatesSuccessResult).package.date})\`) : ""}${
-                  context.config.updateType !== false &&
-                  context.config.updateType === "manual"
-                    ? ` \\nPlease run \`${getAppBin(
+                )} is available: \${red(\`v\${(result as CheckForUpdatesSuccessResult).currentVersion}\`)} \${textColors.body.tertiary("➜")} \${green(\`v\${(result as CheckForUpdatesSuccessResult).latestVersion}\`)}\${(result as CheckForUpdatesSuccessResult).package?.date ? textColors.body.tertiary(\` (updated on \${(result as CheckForUpdatesSuccessResult).package?.date})\`) : ""}${
+                  updateType === "manual"
+                    ? ` \\nPlease run \\\`${getAppBin(
                         context
-                      )} update\` to update to the latest version.`
+                      )} update\\\` to update to the latest version.`
                     : ""
                 }\`); `}
               <Spacing />
-              <Show
-                when={
-                  context.config.updateType !== false &&
-                  context.config.updateType === "confirm"
-                }>
+              <Show when={updateType === "confirm"}>
                 {code`const willUpdateNow = await confirm({
                   message: \`Would you like to update to v\${(result as CheckForUpdatesSuccessResult).latestVersion} now?\`,
                   initialValue: true
@@ -136,7 +130,7 @@ export function ExecuteUpdateFunctionDeclaration() {
                 }
 
                 if (willUpdateNow) {
-                  spinner.text = \`Updating ${getAppTitle(
+                  spinner.message = \`Updating ${getAppTitle(
                     context,
                     true
                   )} to v\${(result as CheckForUpdatesSuccessResult).latestVersion}...\`;
@@ -196,8 +190,8 @@ export function UpdateBuiltin(props: UpdateBuiltinProps) {
     <BaseUpdateBuiltin
       {...rest}
       builtinImports={defu(builtinImports ?? {}, {
-        console: ["createSpinner", "debug", "info"],
-        prompts: ["waitForKeyPress"]
+        console: ["createSpinner", "debug", "info", "warn"],
+        prompts: ["confirm", "isCancel", "waitForKeyPress"]
       })}>
       <ExecuteUpdateFunctionDeclaration />
       <Spacing />

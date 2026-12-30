@@ -119,6 +119,63 @@ describe("resolve command options", () => {
   });
 });
 
+describe("resolve command view", () => {
+  async function resolveView(
+    files: string[],
+    config: Partial<CommandConfig> = {}
+  ) {
+    const cwd = await mkdtemp(join(tmpdir(), "shell-shock-view-"));
+    const file = join(cwd, "command.ts");
+    try {
+      await writeFile(file, "export default function command() {}");
+      await Promise.all(
+        files.map(name =>
+          writeFile(join(cwd, name), "export default function view() {}")
+        )
+      );
+      const result = await resolve({
+        context: {
+          config: { cwd, name: "cli", autoAssignEnv: false },
+          fs: { existsSync, read: readFile },
+          debug: () => undefined,
+          inputs: []
+        } as unknown as Context,
+        command: {
+          id: "build",
+          name: "build",
+          path: "build",
+          segments: ["build"],
+          virtual: false,
+          entry: { file, input: { file } },
+          ...config
+        } as CommandConfig,
+        parent: { title: "CLI", tags: [] } as unknown as CommandTree
+      });
+      return result.view?.replace(`${cwd}/`, "");
+    } finally {
+      await rm(cwd, { recursive: true, force: true });
+    }
+  }
+
+  it.each(["view.ts", "view.tsx"])("records a sibling %s", async name => {
+    expect(await resolveView([name])).toBe(name);
+  });
+
+  it("leaves the view unset when there is no view file", async () => {
+    expect(await resolveView([])).toBeUndefined();
+  });
+
+  it("keeps a view supplied by a plugin", async () => {
+    expect(await resolveView(["view.ts"], { view: "generated.ts" })).toBe(
+      "generated.ts"
+    );
+  });
+
+  it("ignores view files beside virtual commands", async () => {
+    expect(await resolveView(["view.ts"], { virtual: true })).toBeUndefined();
+  });
+});
+
 describe("resolve command protection metadata", () => {
   async function resolveSource(
     source: string,

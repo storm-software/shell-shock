@@ -250,7 +250,14 @@ export function CommandEntry(props: CommandEntryProps) {
         })}
         builtinImports={defu(builtinImports ?? {}, {
           env: ["env", "isDevelopment", "isDebug"],
-          console: ["debug", "warn", "error", "writeLine", "textColors"],
+          console: [
+            "debug",
+            "warn",
+            "error",
+            "italic",
+            "writeLine",
+            "textColors"
+          ],
           utils: ["isMinimal", "isUnicodeSupported"],
           state: [
             { name: "GlobalOptions", type: true },
@@ -281,12 +288,6 @@ export function CommandEntry(props: CommandEntryProps) {
           command={command}
           banner={code`await showBanner(); `}>
           <CommandValidationLogic command={command} />
-          <IfStatement condition={code`failures.length > 0`}>
-            {code`error(\`The following validation failures were found while processing the user provided input, and must be corrected before the \${italic("${
-              command.title
-            }")} command can be executed: \\n\\n\${failures.map(failure => " - " + failure).join("\\n")}\`);
-                options.help = true; `}
-          </IfStatement>
         </CommandHandlerDeclaration>
       </EntryFile>
       <For each={Object.values(command.children)}>

@@ -322,32 +322,9 @@ export function TerminalSizeDeclaration() {
         } catch {}  `}
       </FunctionDeclaration>
       <Spacing />
-      <TSDoc heading="A utility function that attempts to determine the size of the terminal (number of columns and rows) using various methods, and falls back to default values if it cannot be determined. This can be used to adjust output formatting based on the available terminal size.">
-        <TSDocRemarks>
-          {
-            "The function first checks if the process is running in a TTY environment and if the stdout or stderr streams provide column and row information. If not, it attempts to use platform-specific methods (like reading from /proc/self/stat on Linux, using tput on Unix-like systems, or checking /dev/tty) to determine the terminal size. If all else fails, it returns default values."
-          }
-        </TSDocRemarks>
-        <Spacing />
-        <TSDocReturns>
-          {
-            "An object containing the number of columns and rows of the terminal."
-          }
-        </TSDocReturns>
-      </TSDoc>
       <FunctionDeclaration
-        export
-        name="getTerminalSize"
+        name="detectTerminalSize"
         returnType="{ columns: number; rows: number; }">
-        <IfStatement
-          condition={code`process.stdout?.columns && process.stdout?.rows`}>
-          {code`return { columns: process.stdout.columns, rows: process.stdout.rows }; `}
-        </IfStatement>
-        <IfStatement
-          condition={code`process.stderr?.columns && process.stderr?.rows`}>
-          {code`return { columns: process.stderr.columns, rows: process.stderr.rows };`}
-        </IfStatement>
-        <Spacing />
         <IfStatement condition={code`isWindows`}>
           {code`return tput() ?? {
             columns: DEFAULT_TERMINAL_COLUMNS,
@@ -379,6 +356,38 @@ export function TerminalSizeDeclaration() {
           columns: DEFAULT_TERMINAL_COLUMNS,
           rows: DEFAULT_TERMINAL_ROWS,
         }; `}
+      </FunctionDeclaration>
+      <Spacing />
+      {code`// Detecting the size starts other programs, so it is only done once.
+      let detectedSize: { columns: number; rows: number } | undefined; `}
+      <Spacing />
+      <TSDoc heading="A utility function that attempts to determine the size of the terminal (number of columns and rows) using various methods, and falls back to default values if it cannot be determined. This can be used to adjust output formatting based on the available terminal size.">
+        <TSDocRemarks>
+          {
+            "The function first checks if the process is running in a TTY environment and if the stdout or stderr streams provide column and row information. If not, it attempts to use platform-specific methods (like reading from /proc/self/stat on Linux, using tput on Unix-like systems, or checking /dev/tty) to determine the terminal size. If all else fails, it returns default values."
+          }
+        </TSDocRemarks>
+        <Spacing />
+        <TSDocReturns>
+          {
+            "An object containing the number of columns and rows of the terminal."
+          }
+        </TSDocReturns>
+      </TSDoc>
+      <FunctionDeclaration
+        export
+        name="getTerminalSize"
+        returnType="{ columns: number; rows: number; }">
+        <IfStatement
+          condition={code`process.stdout?.columns && process.stdout?.rows`}>
+          {code`return { columns: process.stdout.columns, rows: process.stdout.rows }; `}
+        </IfStatement>
+        <IfStatement
+          condition={code`process.stderr?.columns && process.stderr?.rows`}>
+          {code`return { columns: process.stderr.columns, rows: process.stderr.rows };`}
+        </IfStatement>
+        <Spacing />
+        {code`return (detectedSize ??= detectTerminalSize()); `}
       </FunctionDeclaration>
     </>
   );

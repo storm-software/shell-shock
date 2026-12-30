@@ -64,6 +64,9 @@
       "path": "./packages/preset-cli"
     },
     {
+      "path": "./packages/preset-tui"
+    },
+    {
       "path": "./playground/nx"
     },
     {

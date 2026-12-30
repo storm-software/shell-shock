@@ -1,0 +1,23 @@
+{
+  "name": "preset-tui",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "packages/preset-tui/src",
+  "targets": {
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config packages/preset-tui/jest.config.cjs --runInBand"
+      }
+    },
+    "test-smoke": {
+      "executor": "nx:run-commands",
+      "dependsOn": [{ "projects": ["playground-tui"], "target": "build" }],
+      "options": { "command": "node packages/preset-tui/tests/smoke.mjs" }
+    },
+    "nx-release-publish": {
+      "executor": "@storm-software/workspace-tools:npm-publish"
+    }
+  },
+  "tags": ["platform:node"]
+}

@@ -16,4 +16,5 @@
 
  ------------------------------------------------------------------- */
 
+export * from "./changelog-builtin";
 export * from "./changelog-command";

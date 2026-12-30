@@ -27,6 +27,7 @@ catalog:
   "@nx/js": 24.2.1
   "@nx/plugin": 24.2.1
   "@nx/workspace": 24.2.1
+  "@opencode/pty": 0.6.1
   "@power-plant/alloy-js": ^0.0.95
   "@power-plant/core": ^0.0.98
   "@power-plant/noop-output": ^0.0.77
@@ -127,6 +128,7 @@ catalog:
   terminal-size: ^4.0.1
   ts-jest: ^29.4.16
   tsdown: ^0.22.14
+  tui: 0.5.3
   typescript: ^6.0.3
   unplugin: ^3.8.0
   untyped: ^1.5.2

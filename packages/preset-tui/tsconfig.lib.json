@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "out-tsc/tsconfig.tsbuildinfo",
+    "jsx": "preserve",
+    "jsxImportSource": "@alloy-js/core",
+    "outDir": "./out-tsc",
+    "rootDir": "."
+  },
+  "references": [
+    { "path": "../../tools/config" },
+    { "path": "../preset-cli/tsconfig.lib.json" },
+    { "path": "../plugin-theme/tsconfig.lib.json" },
+    { "path": "../core/tsconfig.lib.json" }
+  ],
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "powerlines.config.ts",
+    "powerlines.d.ts"
+  ],
+  "exclude": ["jest.config.cjs", "src/**/*.spec.ts", "src/**/*.test.ts"]
+}

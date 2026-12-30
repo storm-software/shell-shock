@@ -24,7 +24,10 @@ import type {
   NumberCommandParameter,
   StringCommandParameter
 } from "@shell-shock/core";
-import { CommandValidationLogic } from "@shell-shock/core/components/command-validation-logic";
+import {
+  CommandValidationLogic,
+  getMissingCondition
+} from "@shell-shock/core/components/command-validation-logic";
 import type { EntryFileProps } from "@shell-shock/core/contexts/power-plant";
 import {
   EntryFile,
@@ -146,10 +149,11 @@ export function CommandEntry(props: CommandEntryProps) {
         <CommandHandlerDeclaration
           command={command}
           banner={code`await showBanner();
-          await executeUpdate(); `}>
-          <IfStatement condition={code`!isInteractive`}>
-            <CommandValidationLogic command={command} />
-          </IfStatement>
+          await executeUpdate(${
+            command.id === context.config.update.command.name
+              ? "isInteractive && !isHelp()"
+              : ""
+          }); `}>
           <Show
             when={
               Object.values(command.options ?? {}).filter(
@@ -158,8 +162,8 @@ export function CommandEntry(props: CommandEntryProps) {
               Object.values(command.args ?? {}).filter(arg => arg.required)
                 .length > 0
             }>
-            <ElseIfClause
-              condition={code`!isHelp() && (${Object.values(
+            <IfStatement
+              condition={code`isInteractive && !isHelp() && (${Object.values(
                 command.options ?? {}
               )
                 .filter(option => option.required)
@@ -207,11 +211,14 @@ export function CommandEntry(props: CommandEntryProps) {
                   <>
                     <Show when={option.required}>
                       <IfStatement
-                        condition={code`!options${
-                          option.name.includes("?")
-                            ? `["${option.name}"]`
-                            : `.${camelCase(option.name)}`
-                        }`}>
+                        condition={getMissingCondition(
+                          option,
+                          `options${
+                            option.name.includes("?")
+                              ? `["${option.name}"]`
+                              : `.${camelCase(option.name)}`
+                          }`
+                        )}>
                         <Show
                           when={
                             option.type === "boolean" ||
@@ -402,7 +409,11 @@ export function CommandEntry(props: CommandEntryProps) {
                 {arg => (
                   <>
                     <Show when={arg.required}>
-                      <IfStatement condition={code`!${camelCase(arg.name)}`}>
+                      <IfStatement
+                        condition={getMissingCondition(
+                          arg,
+                          camelCase(arg.name)
+                        )}>
                         <Show
                           when={
                             arg.type === "boolean" ||
@@ -562,16 +573,10 @@ export function CommandEntry(props: CommandEntryProps) {
                 )}
               </For>
               {code`writeLine(""); `}
-              <Spacing />
-              <CommandValidationLogic command={command} />
-              <IfStatement condition={code`failures.length > 0`}>
-                {code`error(\`The following validation failures were found while processing the user provided input, and must be corrected before the \${italic("${
-                  command.title
-                }")} command can be executed: \\n\\n\${failures.map(failure => " - " + failure).join("\\n")}\`);
-                options.help = true; `}
-              </IfStatement>
-            </ElseIfClause>
+            </IfStatement>
           </Show>
+          <Spacing />
+          <CommandValidationLogic command={command} />
         </CommandHandlerDeclaration>
       </EntryFile>
       <For each={Object.values(command.children)}>

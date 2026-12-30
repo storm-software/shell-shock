@@ -5,7 +5,10 @@
   "description": "A playground package containing a script command-line application and project setup.",
   "private": true,
   "bin": { "playground-script": "./dist/bin.mjs" },
-  "dependencies": { "@shell-shock/core": "workspace:*" },
+  "dependencies": {
+    "@shell-shock/core": "workspace:*",
+    "@shell-shock/plugin-theme": "workspace:*"
+  },
   "devDependencies": {
     "@powerlines/plugin-env": "catalog:",
     "@shell-shock/core": "workspace:*",

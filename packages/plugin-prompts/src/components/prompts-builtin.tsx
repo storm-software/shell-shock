@@ -417,7 +417,7 @@ export function BasePromptDeclarations() {
           name="value"
           type="TValue"
           doc="A getter for the prompt value that returns the current value or the initial value if the current value is not set">
-          {code`return this.#value || this.initialValue; `}
+          {code`return this.#value ?? this.initialValue; `}
         </ClassPropertyGet>
         <Spacing />
         <ClassPropertyGet public name="isError" type="boolean">
@@ -2656,10 +2656,10 @@ export function ConfirmPromptDeclarations() {
             return (this as any)[action]();
           }
 
-          if (char.toLowerCase() === "y" || char.toLowerCase() === "t" || char.toLowerCase() === "0") {
+          if (char.toLowerCase() === "y" || char.toLowerCase() === "t" || char === "1") {
             this.changeValue(true);
             return this.submit();
-          } else if (char.toLowerCase() === "n" || char.toLowerCase() === "f" || char.toLowerCase() === "1") {
+          } else if (char.toLowerCase() === "n" || char.toLowerCase() === "f" || char === "0") {
             this.changeValue(false);
             return this.submit();
           } else {
@@ -2894,6 +2894,7 @@ export function PromptsBuiltin(props: PromptsBuiltinProps) {
           "splitText",
           "error"
         ],
+        state: ["hasFlag"],
         utils: ["isUnicodeSupported"],
         env: ["env", "isCI", "isTest", "isWindows", "isDevelopment", "isDebug"]
       })}>

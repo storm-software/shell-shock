@@ -24,7 +24,7 @@ import { isSetString } from "@stryke/type-checks/is-set-string";
 import { defu } from "defu";
 import type { Plugin } from "powerlines";
 import { replacePathTokens } from "powerlines/plugin-utils";
-import { ChangelogCommand } from "./components";
+import { ChangelogBuiltin, ChangelogCommand } from "./components";
 import { changelogGenerator } from "./generator";
 import { resolveChangelog } from "./helpers/resolve-changelog";
 import type {
@@ -127,12 +127,15 @@ export const plugin = <
 
           await executeCommandGenerator(this, changelogGenerator, {
             template: (
-              <ChangelogCommand
-                changelog={`\`${renderMarkdown(content)
-                  .split("\n")
-                  .map(line => (isSetString(line) ? `\${${line}}` : ""))
-                  .join("\n")}\``}
-              />
+              <>
+                <ChangelogBuiltin markdown={content} />
+                <ChangelogCommand
+                  changelog={`\`${renderMarkdown(content)
+                    .split("\n")
+                    .map(line => (isSetString(line) ? `\${${line}}` : ""))
+                    .join("\n")}\``}
+                />
+              </>
             )
           });
         } else {
